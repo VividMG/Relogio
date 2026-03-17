@@ -20,7 +20,7 @@ background:#1f1f1f;
 padding:15px 25px;
 border-radius:12px;
 text-align:center;
-width:200px;
+width:180px;
 }
 
 .time{
@@ -55,13 +55,20 @@ const d = String(now.getDate()).padStart(2,"0");
 const mo = String(now.getMonth()+1).padStart(2,"0");
 const y = now.getFullYear();
 
-document.getElementById("time").innerHTML = h + ":" + m;
-document.getElementById("date").innerHTML = d + "/" + mo + "/" + y;
+const dias = [
+"Domingo","Segunda","Terça",
+"Quarta","Quinta","Sexta","Sábado"
+];
+
+document.getElementById("time").innerHTML = h+":"+m;
+document.getElementById("date").innerHTML =
+dias[now.getDay()] + " • " + d+"/"+mo+"/"+y;
 
 }
 
 setInterval(updateClock,1000);
 updateClock();
+
 
 </script>
 
